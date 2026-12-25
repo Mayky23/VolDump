@@ -25,7 +25,7 @@ umask 027
 # ---------------------------------------------------------------------------
 
 readonly APP_NAME="VolDump"
-readonly APP_VERSION="10.1"
+readonly APP_VERSION="10.2"
 
 readonly EXIT_FATAL=1
 readonly EXIT_USAGE=2
@@ -592,6 +592,17 @@ parse_args() {
     if [[ -n "${OPT_FILE}" || "${OPT_LIVE}" == true ]]; then
         INTERACTIVE=false
     fi
+
+    # Se comprueba ya: si no, el error saldría después de instalar Volatility y
+    # de calcular los hashes del volcado.
+    local -a categorias=()
+    read -r -a categorias <<<"${OPT_CATEGORIES//,/ }"
+    for argumento in ${categorias[@]+"${categorias[@]}"}; do
+        argumento="${argumento,,}"
+        if [[ ! "${argumento}" =~ ^([0-9]+|all|todo|todos)$ && -z "${CATEGORY_LABEL[${argumento}]:-}" ]]; then
+            usage_error "Categoría no válida: ${argumento} (usa --list para ver las que hay)."
+        fi
+    done
 
     VOL3_EXTRA_ARGS=()
     if [[ -n "${OPT_SYMBOLS}" ]]; then
@@ -2393,6 +2404,10 @@ main() {
     fi
 
     check_runtime
+    if [[ -n "${OPT_FILE}" ]]; then
+        OPT_FILE=$(normalizar_ruta "${OPT_FILE}")
+        validar_volcado "${OPT_FILE}" || exit "${EXIT_FATAL}"
+    fi
     RUN_TMP=$(mktemp -d "${TMPDIR:-/tmp}/voldump.XXXXXX")
     SESSION_LOG="${RUN_TMP}/sesion.log"
     : >"${SESSION_LOG}"
@@ -2405,7 +2420,7 @@ main() {
     verificar_dependencias
 
     if [[ -n "${OPT_FILE}" ]]; then
-        analizar_volcado "$(normalizar_ruta "${OPT_FILE}")"
+        analizar_volcado "${OPT_FILE}"
     elif [[ "${OPT_LIVE}" == true ]]; then
         analizar_memoria_en_vivo
     else

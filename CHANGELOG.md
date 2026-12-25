@@ -2,6 +2,14 @@
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [10.2] - 2026-12-25
+
+### Corregido
+- Una ruta que no existe o una categoría mal escrita se detectan al momento. Antes el error salía después de instalar Volatility y calcular los hashes del volcado.
+
+### Añadido
+- Pruebas en `tests/`. Comprobado que los 76 plugins de Volatility 3 del catálogo existen en la versión 2.28.2.
+
 ## [10.1] - 2026-10-05
 
 Este archivo empieza en la versión 10.1. Qué incluye:
@@ -50,4 +58,5 @@ Sus cambios están en el [historial de commits](https://github.com/Mayky23/VolDu
 | 2.0 | 2025-02-09 |
 | 1.0 | 2025-01-10 |
 
+[10.2]: https://github.com/Mayky23/VolDump/releases/tag/v10.2.0
 [10.1]: https://github.com/Mayky23/VolDump/releases/tag/v10.1.0
