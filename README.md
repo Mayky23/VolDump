@@ -1,5 +1,10 @@
 # VolDump
 
+![License](https://img.shields.io/badge/license-MIT-green)
+![Bash](https://img.shields.io/badge/Bash-script-121011?logo=gnubash&logoColor=white)
+![Volatility](https://img.shields.io/badge/Volatility-2%20%2F%203-8A2BE2)
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
+
 VolDump es un frontend en Bash para automatizar análisis forenses de memoria combinando **Volatility 3** y **Volatility 2**. Se ejecuta en **Linux**, prepara el entorno si faltan dependencias y lanza una batería de plugins sobre volcados de memoria de **Windows, Linux o macOS**, dejando las evidencias organizadas junto con un reporte y los hashes del volcado.
 
 ## Qué hace
@@ -181,3 +186,9 @@ Cada resultado se llama `<plugin>.<motor>.<formato>`. El reporte incluye la info
 - Volatility 3 necesita símbolos: en Windows los descarga de Microsoft la primera vez (requiere Internet); en Linux y macOS hay que generarlos con [dwarf2json](https://github.com/volatilityfoundation/dwarf2json) para el kernel exacto y pasarlos con `-s`.
 - Volatility 2 está descontinuado y requiere Python 2.7 o el binario standalone; para Linux y macOS necesita perfiles propios.
 - El análisis directo de `/proc/kcore` depende mucho de la configuración del kernel (lockdown, símbolos). Para resultados reproducibles es mejor adquirir la memoria con AVML o LiME.
+
+---
+
+## Licencia
+
+Distribuido bajo licencia [MIT](LICENSE). © 2026 Miguel Ángel Roldán de Haro ([Mayky23](https://github.com/Mayky23)).
